@@ -1,0 +1,76 @@
+# Set default behavior to automatically normalize line endings.
+* text=auto
+
+# Unity YAML files should always use LF line endings
+*.meta text eol=lf
+*.prefab text eol=lf
+*.unity text eol=lf
+*.asset text eol=lf
+*.mat text eol=lf
+*.anim text eol=lf
+*.controller text eol=lf
+
+# Unity specific files
+*.cs text diff=csharp
+*.shader text
+*.compute text
+*.cginc text
+*.hlsl text
+
+# Image files
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.psd binary
+*.ai binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.bmp binary
+*.exr binary
+*.hdr binary
+
+# Audio files
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.aiff binary
+*.aif binary
+
+# Video files
+*.mp4 binary
+*.mov binary
+*.avi binary
+*.asf binary
+*.mpg binary
+*.mpeg binary
+*.flv binary
+
+# 3D model files
+*.fbx binary
+*.obj binary
+*.max binary
+*.blend binary
+*.dae binary
+*.mb binary
+*.ma binary
+*.3ds binary
+*.dfx binary
+*.c4d binary
+*.lwo binary
+*.lws binary
+
+# Unity package files
+*.unitypackage binary
+
+# Font files
+*.ttf binary
+*.otf binary
+
+# Archive files
+*.zip binary
+*.7z binary
+*.gz binary
+*.rar binary
+*.tar binary

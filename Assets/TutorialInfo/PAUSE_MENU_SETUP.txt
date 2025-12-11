@@ -1,0 +1,187 @@
+===============================================================================
+        GUIA DE CONFIGURACION DEL MENU DE PAUSA - SUPERCALIENTE
+===============================================================================
+
+INSTRUCCIONES DE SETUP EN UNITY
+================================
+
+PASO 1: Crear la UI del Menu de Pausa
+--------------------------------------
+
+En la escena "Prueba" (o tu escena de juego):
+
+1. Si no tienes Canvas, crealo:
+   - Click derecho en Hierarchy → UI → Canvas
+   - Canvas Scaler → UI Scale Mode: Scale With Screen Size
+   - Reference Resolution: 1920 x 1080
+
+2. Crear Panel de Pausa:
+   - Click derecho en Canvas → UI → Panel
+   - Nombre: PauseMenuPanel
+   - Color: Negro semi-transparente (R:0, G:0, B:0, A:200)
+   - Debe cubrir toda la pantalla
+
+3. Dentro del PauseMenuPanel, crear:
+
+   Titulo:
+   - UI → Text (o TextMeshPro)
+   - Nombre: TitleText
+   - Texto: "PAUSA"
+   - Font Size: 60
+   - Alignment: Center
+   - Position: Top-Center
+
+   Boton Reanudar:
+   - UI → Button
+   - Nombre: ResumeButton
+   - Text hijo: "Reanudar"
+   - OnClick() → PauseMenu.ResumeGame()
+
+   Boton Opciones (Opcional):
+   - UI → Button
+   - Nombre: OptionsButton
+   - Text hijo: "Opciones"
+   - OnClick() → PauseMenu.OpenOptions()
+
+   Boton Reiniciar:
+   - UI → Button
+   - Nombre: RestartButton
+   - Text hijo: "Reiniciar Nivel"
+   - OnClick() → PauseMenu.RestartLevel()
+
+   Boton Menu Principal:
+   - UI → Button
+   - Nombre: MainMenuButton
+   - Text hijo: "Menu Principal"
+   - OnClick() → PauseMenu.LoadMainMenu()
+
+   Boton Salir:
+   - UI → Button
+   - Nombre: QuitButton
+   - Text hijo: "Salir del Juego"
+   - OnClick() → PauseMenu.QuitGame()
+
+-------------------------------------------------------------------------------
+
+PASO 2: Panel de Opciones (Opcional)
+-------------------------------------
+
+Si quieres un panel de opciones dentro del juego:
+
+1. Crear Panel de Opciones:
+   - Click derecho en Canvas → UI → Panel
+   - Nombre: OptionsPanel
+   - Color: Negro semi-transparente
+   - Marcar como inactivo al inicio (checkbox en el Inspector)
+
+2. Dentro del OptionsPanel:
+   - Anade controles (Sliders, Toggles, etc.)
+   - Boton "Volver":
+     - OnClick() → PauseMenu.BackToPauseMenu()
+
+-------------------------------------------------------------------------------
+
+PASO 3: Configurar el Script
+-----------------------------
+
+1. Crear GameObject para el script:
+   - Click derecho en Hierarchy → Create Empty
+   - Nombre: PauseMenuManager
+   - Anadir componente: PauseMenu.cs
+
+2. Asignar referencias en el Inspector:
+   - Pause Menu Panel: Arrastra PauseMenuPanel
+   - Options Panel: Arrastra OptionsPanel (si lo creaste)
+
+3. Configurar botones:
+   - Selecciona cada boton
+   - En el evento OnClick():
+     - Arrastra PauseMenuManager al campo de objeto
+     - Selecciona la funcion correspondiente del dropdown
+
+-------------------------------------------------------------------------------
+
+PASO 4: Verificar Build Settings
+---------------------------------
+
+Asegurate de que la escena "menu" este en Build Settings:
+
+1. File → Build Settings
+2. Verifica que "menu" este en la lista de escenas
+3. Si no esta, arrastrala desde Assets/Scenes/menu.unity
+
+===============================================================================
+
+CONTROLES DEL MENU DE PAUSA
+============================
+
+- ESC: Abrir/cerrar menu de pausa
+- Reanudar: Continuar jugando
+- Opciones: Abrir panel de opciones (si existe)
+- Reiniciar: Recargar el nivel actual
+- Menu Principal: Volver a la escena "menu"
+- Salir: Cerrar el juego
+
+===============================================================================
+
+FUNCIONALIDADES IMPLEMENTADAS
+==============================
+
+✓ Pausar el juego: Time.timeScale = 0 (detiene fisicas, animaciones, etc.)
+✓ Mostrar cursor: Visible durante la pausa
+✓ Reanudar: Restaura Time.timeScale = 1
+✓ Ocultar cursor: Al reanudar (modo FPS)
+✓ Volver al menu: Carga escena "menu"
+✓ Reiniciar nivel: Recarga escena actual
+✓ Salir del juego: Cierra la aplicacion
+
+===============================================================================
+
+IMPORTANTE
+==========
+
+Al cambiar de escena, siempre restaurar Time.timeScale
+
+El script ya se encarga de esto automaticamente en:
+- LoadMainMenu()
+- RestartLevel()
+
+Si no se restaura, la siguiente escena tambien estara pausada.
+
+===============================================================================
+
+SOLUCION DE PROBLEMAS
+======================
+
+Problema: El menu no se muestra al presionar ESC
+- Verifica que PauseMenuPanel este asignado en el Inspector
+- Verifica que el script PauseMenu.cs este en un GameObject activo
+
+Problema: El juego sigue moviendose cuando esta pausado
+- Esto es normal para controles que no usan Time.deltaTime
+- El jugador no deberia poder disparar ni moverse si usas el Input System
+
+Problema: El cursor no aparece
+- Verifica que Cursor.visible = true se ejecute en PauseGame()
+
+Problema: No vuelve al menu principal
+- Verifica que la escena se llame exactamente "menu" en Build Settings
+- Revisa la consola para errores
+
+===============================================================================
+
+CHECKLIST FINAL
+================
+
+Antes de probar:
+[ ] Canvas creado con PauseMenuPanel
+[ ] Botones creados y conectados al script
+[ ] PauseMenuManager con script PauseMenu.cs
+[ ] Referencias asignadas en el Inspector
+[ ] Escena "menu" en Build Settings
+[ ] PauseMenuPanel inactivo al inicio del juego
+
+Al presionar ESC en el juego, deberias ver el menu de pausa y poder
+interactuar con el.
+
+===============================================================================

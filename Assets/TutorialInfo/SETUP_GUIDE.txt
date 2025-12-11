@@ -1,0 +1,192 @@
+===============================================================================
+           GUIA DE CONFIGURACION COMPLETA - SUPERCALIENTE
+===============================================================================
+
+INSTRUCCIONES DE SETUP EN UNITY
+================================
+
+1. SISTEMA DE SPAWN DE ENEMIGOS
+--------------------------------
+
+Configuracion en la Escena:
+
+A) Crear GameObject vacio en la escena:
+   - Nombre: EnemySpawner
+   - Anadir el componente EnemySpawner.cs
+
+B) Crear puntos de spawn:
+   - Crear varios GameObjects vacios (al menos 3-5)
+   - Nombres sugeridos: SpawnPoint_1, SpawnPoint_2, etc.
+   - Posicionalos en diferentes lugares del nivel
+
+C) Configurar el EnemySpawner:
+   - Enemigo Prefab: Arrastra tu prefab de enemigo aqui
+   - Puntos Spawn: Anade todos los SpawnPoints al array
+   - Numero De Enemigos: 3 (o el que prefieras)
+   - Spawnear Al Inicio: ✓ marcado
+   - Spawn Progresivo: ✗ desmarcado (para que aparezcan todos inmediatamente)
+
+Visualizacion:
+En la Scene View veras esferas azules en cada punto de spawn cuando
+seleccionas el EnemySpawner.
+
+-------------------------------------------------------------------------------
+
+2. MIRA PROFESIONAL (CROSSHAIR)
+--------------------------------
+
+Hay 3 opciones para crear la mira:
+
+OPCION A: Crear Mira Simple en Unity (Recomendado)
+
+1. Crear Canvas (si no existe):
+   - Click derecho en Hierarchy → UI → Canvas
+   - Canvas Scaler → UI Scale Mode: Scale With Screen Size
+   - Reference Resolution: 1920 x 1080
+
+2. Crear la Mira:
+   - Click derecho en Canvas → UI → Image
+   - Nombre: Crosshair
+   - Rect Transform:
+     * Anchor Presets: Center-Center
+     * Pos X: 0, Pos Y: 0
+     * Width: 32, Height: 32
+
+3. Crear Sprite de Mira:
+   - En Unity: Assets → Create → 2D → Sprites → Square
+   - O usar cualquier sprite de mira que encuentres
+
+4. Configurar Image:
+   - Source Image: Tu sprite de mira
+   - Color: Blanco con algo de transparencia
+   - Raycast Target: ✗ desmarcado
+
+OPCION B: Usar TextMeshPro como Mira
+
+1. En Canvas → UI → TextMeshPro Text
+2. Nombre: Crosshair
+3. Text: + (simbolo mas)
+4. Font Size: 48
+5. Color: Blanco
+6. Alignment: Center
+7. Position: Center-Center (0, 0)
+
+OPCION C: Descargar Sprite de Mira
+
+1. Busca "fps crosshair png transparent" en Google Images
+2. Descarga una imagen (preferiblemente PNG con transparencia)
+3. Importa a Unity: Assets → img → Crosshair.png
+4. Texture Type: Sprite (2D and UI)
+5. Usala en el Image component como en Opcion A
+
+-------------------------------------------------------------------------------
+
+3. SISTEMA DE OBJETIVOS
+------------------------
+
+Configurar GameManager:
+
+1. Encuentra el GameObject con GameManager en la escena
+
+2. Configura los valores:
+   - Enemigos Totales En Nivel: 3 (se actualizara con EnemySpawner)
+   - Enemigos Para Ganar: 3 (matar 3 enemigos = victoria)
+   - Texto Enemigos: Arrastra un Text UI aqui
+   - Laptops Totales: 0 (si no usas laptops)
+   - Texto Laptops: Puedes dejarlo vacio
+
+3. Crear UI Text para Kills:
+   - En Canvas → UI → Text
+   - Nombre: KillCounterText
+   - Texto inicial: "Kills: 0 / 3"
+   - Posicion: Esquina superior izquierda
+   - Font Size: 24
+   - Color: Blanco
+   - Arrastra este Text al campo "Texto Enemigos" en GameManager
+
+Opciones de Victoria:
+
+En GameManager.cs linea 89, hay 3 opciones comentadas:
+
+Opcion 1 - Recargar nivel (para probar):
+   SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+Opcion 2 - Siguiente nivel:
+   int siguienteNivel = SceneManager.GetActiveScene().buildIndex + 1;
+   if (siguienteNivel < SceneManager.sceneCountInBuildSettings)
+   {
+       SceneManager.LoadScene(siguienteNivel);
+   }
+
+Opcion 3 - Mostrar panel de victoria (recomendado):
+   - Crea un Panel UI con texto "¡GANASTE!"
+   - Activalo en la funcion GanarJuego()
+
+Descomenta la opcion que prefieras.
+
+-------------------------------------------------------------------------------
+
+4. MENU (Ya esta terminado)
+----------------------------
+
+El menu en Menu.cs ya tiene todas las funciones necesarias:
+
+✓ PlayGame() - Carga la escena "Prueba"
+✓ OpenOptionsPanel() - Abre panel de opciones
+✓ OpenMainMenuPanel() - Vuelve al menu principal
+✓ QuitGame() - Cierra el juego
+
+Verificar en la Escena "menu":
+
+1. Abre la escena Assets/Scenes/menu.unity
+2. Verifica que tengas:
+   - Panel Main Menu
+   - Panel Options Menu
+   - Botones conectados al script Menu.cs
+
+===============================================================================
+
+FLUJO DE JUEGO COMPLETO
+========================
+
+1. Menu → Click en "Play" → Carga escena "Prueba"
+2. Nivel Inicia → EnemySpawner genera 3 enemigos en puntos aleatorios
+3. Jugador → Mata enemigos con el arma
+4. UI → Muestra "Kills: X / 3"
+5. Victoria → Al llegar a 3 kills: mensaje de victoria
+6. Opcional → Cargar siguiente nivel o volver al menu
+
+===============================================================================
+
+CHECKLIST FINAL
+================
+
+Antes de probar el juego:
+
+[ ] EnemySpawner configurado con prefab y puntos de spawn
+[ ] GameManager configurado con Text UI para kills
+[ ] Mira/Crosshair visible en el centro de la pantalla
+[ ] Escena "Prueba" anadida en Build Settings
+[ ] Escena "menu" anadida en Build Settings
+[ ] Tag "Player" asignado al jugador
+[ ] Tag "Enemy" asignado a los enemigos
+[ ] GameManager en la escena
+
+===============================================================================
+
+SOLUCION DE PROBLEMAS
+======================
+
+Problema: Enemigos no aparecen
+- Verifica que el prefab este asignado en EnemySpawner
+- Verifica que los puntos de spawn esten en el array
+
+Problema: UI no se muestra
+- Verifica que el Canvas este configurado
+- Verifica que las referencias en GameManager esten asignadas
+
+Problema: No cuenta los kills
+- Verifica que las balas llamen a gameManager.EnemigoEliminado()
+- Verifica que los enemigos tengan el tag "Enemy"
+
+===============================================================================
